@@ -1,0 +1,19 @@
+{
+  "name": "pi-provider-tencent-tokenhub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tencent Cloud TokenHub provider for pi, with model discovery",
+  "type": "module",
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
