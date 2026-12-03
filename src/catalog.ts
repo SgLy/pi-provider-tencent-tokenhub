@@ -61,7 +61,7 @@ const HY4_THINKING: ThinkingSpec = { control: "thinking", efforts: ["high"] };
 /** The Kimi K3 family reasons through `reasoning_effort` with no off switch. */
 const KIMI_EFFORT: ThinkingSpec = { control: "effort", canDisable: false, efforts: ["low", "high", "max"] };
 
-/** GLM 5.3 keeps thinking either way: plain `glm-5.3` ignores `disabled`, the flash pair rejects it. */
+/** GLM 5.4/5.3 keep thinking either way: plain `glm-5.3` ignores `disabled`, the others reject it. */
 const GLM_53_THINKING: ThinkingSpec = { control: "thinking", canDisable: false, efforts: ["low", "high", "max"] };
 
 const MINIMAX_THINKING: ThinkingSpec = { control: "thinking", adaptive: true };
@@ -206,6 +206,14 @@ const MODEL_SPECS: readonly ModelSpec[] = [
 		contextWindow: 128_000,
 		maxTokens: 32_000,
 		thinking: { control: "thinking" },
+	},
+	{
+		ids: ["glm-5.4"],
+		name: "GLM-5.4",
+		contextWindow: 1_024_000,
+		maxTokens: 128_000,
+		input: VISION,
+		thinking: GLM_53_THINKING,
 	},
 	{
 		ids: ["glm-5.3"],
@@ -376,6 +384,14 @@ const MODEL_SPECS: readonly ModelSpec[] = [
 		name: "MiMo V2.5 Pro",
 		contextWindow: 1_000_000,
 		maxTokens: 128_000,
+		thinking: { control: "thinking" },
+	},
+	{
+		ids: ["step-5"],
+		name: "Step 5",
+		contextWindow: 1_024_000,
+		maxTokens: 64_000,
+		input: VISION,
 		thinking: { control: "thinking" },
 	},
 	{

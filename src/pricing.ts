@@ -32,7 +32,7 @@ function cny(price: Price): Price {
 
 /**
  * The mainland "模型价格" page, https://cloud.tencent.com/document/product/1823/130055, at revision
- * 2026-11-27: the language-model table plus the 多模态理解模型 table, both quoted in CNY. DeepSeek
+ * 2026-12-03: the language-model table plus the 多模态理解模型 table, both quoted in CNY. DeepSeek
  * rows carry peak and off-peak prices; the off-peak one is registered.
  */
 const GUANGZHOU_PRICES: Readonly<Record<string, Price>> = {
@@ -60,6 +60,7 @@ const GUANGZHOU_PRICES: Readonly<Record<string, Price>> = {
 	"deepseek-v4.1-flash-1017": cny({ input: 1, output: 4, cacheRead: 0.02 }),
 	"deepseek-v4.1-flash": cny({ input: 1, output: 4, cacheRead: 0.02 }),
 	"deepseek-v4-pro": cny({ input: 12, output: 24, cacheRead: 1 }),
+	"glm-5.4": cny({ input: 8, output: 28, cacheRead: 2 }),
 	"glm-5.3": cny({ input: 8, output: 28, cacheRead: 2 }),
 	"glm-5.3-flash": cny({ input: 0.8, output: 2.8, cacheRead: 0.23 }),
 	"glm-5.3-flashx": cny({ input: 2, output: 7, cacheRead: 0.57 }),
@@ -83,6 +84,7 @@ const GUANGZHOU_PRICES: Readonly<Record<string, Price>> = {
 	"mimo-v2.6-pro": cny({ input: 3, output: 6, cacheRead: 0.025 }),
 	"mimo-v2.6-flash": cny({ input: 1, output: 2, cacheRead: 0.02 }),
 	"mimo-v2.5-pro": cny({ input: 3, output: 6, cacheRead: 0.025 }),
+	"step-5": cny({ input: 7, output: 20, cacheRead: 0.7 }),
 	"step-5-preview": cny({ input: 7, output: 20, cacheRead: 0.35 }),
 	"youtu-vita": cny({ input: 1.2, output: 3.5 }),
 	"hy-vision-2.0-instruct": cny({ input: 7.5, output: 17.5 }),
@@ -121,6 +123,7 @@ const USD_PRICES: Readonly<Record<string, Price>> = {
 	"deepseek-v4.1-flash": { input: 0.15, output: 0.6, cacheRead: 0.003 },
 	"deepseek-v4-pro-0813": { input: 0.66, output: 1.98, cacheRead: 0.022 },
 	"deepseek-v4-pro": { input: 1.74, output: 3.48, cacheRead: 0.145 },
+	"glm-5.4": { input: 1.1116, output: 3.8907, cacheRead: 0.2779 },
 	"glm-5.3": { input: 1.1116, output: 3.8907, cacheRead: 0.2779 },
 	"glm-5.3-flash": { input: 0.11116, output: 0.38907, cacheRead: 0.03196 },
 	"glm-5.3-flashx": { input: 0.28, output: 0.97, cacheRead: 0.079 },
@@ -157,6 +160,7 @@ const USD_PRICES: Readonly<Record<string, Price>> = {
  * The Singapore table of the same USD page: only the ids priced differently from Guangzhou.
  */
 const SINGAPORE_PRICES: Readonly<Record<string, Price>> = {
+	"glm-5.4": { input: 1.4, output: 4.4, cacheRead: 0.26 },
 	"glm-5.3": { input: 1.4, output: 4.4, cacheRead: 0.26 },
 	"deepseek-v3.2": { input: 0.57, output: 1.71, cacheRead: 0.114 },
 	"kimi-k2.5": { input: 0.6, output: 3, cacheRead: 0.1 },
