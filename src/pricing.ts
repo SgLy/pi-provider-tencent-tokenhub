@@ -93,56 +93,50 @@ const GUANGZHOU_PRICES: Readonly<Record<string, Price>> = {
 };
 
 /**
- * The Guangzhou column of TokenHub's international "Model pricing" page,
- * https://intl.cloud.tencent.com/document/product/1300/78937, quoted in USD. It supplies the ids the
- * mainland page does not price, and it is the baseline the Singapore site falls back to.
+ * The Singapore column of TokenHub's international "Model pricing" page,
+ * https://www.tencentcloud.com/document/product/1300/78937, quoted in USD. The Guangzhou endpoint
+ * uses the mainland card instead, so a model with no row here has no Singapore cost.
  */
-const USD_PRICES: Readonly<Record<string, Price>> = {
+const SINGAPORE_PRICES: Readonly<Record<string, Price>> = {
 	"hy4-flash": { input: 0.07, output: 0.281, cacheRead: 0.003 },
 	hy4: { input: 0.834, output: 2.501, cacheRead: 0.042 },
 	"hy4-preview": { input: 0.834, output: 2.501, cacheRead: 0.042 },
 	hy3: { input: 0.132, output: 0.528, cacheRead: 0.033 },
 	"hy-mt3-pro": { input: 0.074, output: 0.295 },
-	"hy-mt3-plus": { input: 0.074, output: 0.295 },
-	"hy-mt3-lite": { input: 0.044, output: 0.177 },
 	"hy-mt2-pro": { input: 0.074, output: 0.295 },
+	"hy-mt3-plus": { input: 0.074, output: 0.295 },
 	"hy-mt2-plus": { input: 0.074, output: 0.295 },
+	"hy-mt3-lite": { input: 0.044, output: 0.177 },
 	"hy-mt2-lite": { input: 0.044, output: 0.177 },
 	"deepseek/deepseek-flash": { input: 0.15, output: 0.6, cacheRead: 0.003 },
-	"deepseek-v4-flash": { input: 0.15, output: 0.6, cacheRead: 0.003 },
-	"deepseek/deepseek-v4-flash-0731": { input: 0.15, output: 0.6, cacheRead: 0.003 },
 	"deepseek-v4-flash-202605": { input: 0.15, output: 0.6, cacheRead: 0.003 },
 	"deepseek-v4-flash-0731": { input: 0.15, output: 0.6, cacheRead: 0.003 },
-	"deepseek/deepseek-v4-flash-vision-exp": { input: 0.15, output: 0.6, cacheRead: 0.003 },
+	"deepseek-v4-flash": { input: 0.15, output: 0.6, cacheRead: 0.003 },
+	"deepseek/deepseek-v4-flash-0731": { input: 0.15, output: 0.6, cacheRead: 0.003 },
 	"deepseek/deepseek-v4-flash": { input: 0.15, output: 0.6, cacheRead: 0.003 },
-	"deepseek-v3.2": { input: 0.28, output: 0.42, cacheRead: 0.056 },
+	"deepseek/deepseek-v4-flash-vision-exp": { input: 0.15, output: 0.6, cacheRead: 0.003 },
+	"deepseek-v4.1-flash-1017": { input: 0.15, output: 0.6, cacheRead: 0.003 },
+	"deepseek-v4.1-flash": { input: 0.15, output: 0.6, cacheRead: 0.003 },
 	"deepseek-v4-pro-202606": { input: 0.66, output: 1.98, cacheRead: 0.022 },
 	"deepseek/deepseek-v4-pro-0813": { input: 0.66, output: 1.98, cacheRead: 0.022 },
 	"deepseek/deepseek-v4-pro": { input: 0.66, output: 1.98, cacheRead: 0.022 },
-	"deepseek-v4.1-flash-1017": { input: 0.15, output: 0.6, cacheRead: 0.003 },
-	"deepseek-v4.1-flash": { input: 0.15, output: 0.6, cacheRead: 0.003 },
 	"deepseek-v4-pro-0813": { input: 0.66, output: 1.98, cacheRead: 0.022 },
 	"deepseek-v4-pro": { input: 1.74, output: 3.48, cacheRead: 0.145 },
-	"glm-5.4": { input: 1.1116, output: 3.8907, cacheRead: 0.2779 },
-	"glm-5.3": { input: 1.1116, output: 3.8907, cacheRead: 0.2779 },
-	"glm-5.3-flash": { input: 0.11116, output: 0.38907, cacheRead: 0.03196 },
-	"glm-5.3-flashx": { input: 0.28, output: 0.97, cacheRead: 0.079 },
-	"glm-5.2": { input: 1.12, output: 3.92, cacheRead: 0.28 },
-	"glm-5v-turbo": {
-		input: 0.7,
-		output: 3.08,
-		cacheRead: 0.168,
-		tiers: [{ inputTokensAbove: 32_000, input: 0.98, output: 3.64, cacheRead: 0.252 }],
-	},
-	"kimi-k3.1-pro-highspeed": { input: 3.55, output: 18.567, cacheRead: 0.177, cacheWrite: 3.55 },
-	"kimi-k3.1-pro": { input: 1.775, output: 9.284, cacheRead: 0.177, cacheWrite: 1.775 },
-	"kimi-k3": { input: 2.731, output: 13.653, cacheRead: 0.2731, cacheWrite: 2.731 },
+	"deepseek-v3.2": { input: 0.57, output: 1.71, cacheRead: 0.114 },
+	"glm-5.4": { input: 1.4, output: 4.4, cacheRead: 0.26 },
+	"glm-5.3": { input: 1.4, output: 4.4, cacheRead: 0.26 },
+	"glm-5.3-flash": { input: 0.15, output: 0.5, cacheRead: 0.03 },
+	"glm-5.3-flashx": { input: 0.37, output: 1.25, cacheRead: 0.075 },
+	"glm-5.2": { input: 1.4, output: 4.4, cacheRead: 0.26 },
+	"kimi-k3.1-pro-highspeed": { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 4 },
+	"kimi-k3.1-pro": { input: 2, output: 10, cacheRead: 0.2, cacheWrite: 2 },
+	"kimi-k3": { input: 3, output: 15, cacheRead: 0.3, cacheWrite: 3 },
 	"kimi-k2.8-preview": { input: 1, output: 4, cacheRead: 0.25 },
 	"kimi-k2.7-code-highspeed": { input: 1.9, output: 8, cacheRead: 0.38 },
 	"kimi-k2.7-code": { input: 0.95, output: 4, cacheRead: 0.19 },
 	"kimi-k2.6": { input: 0.858, output: 3.566, cacheRead: 0.145 },
-	"kimi-k2.5": { input: 0.56, output: 2.94, cacheRead: 0.098 },
-	"minimax-m3.1-flash": { input: 0.139, output: 0.556, cacheRead: 0.014 },
+	"kimi-k2.5": { input: 0.6, output: 3, cacheRead: 0.1 },
+	"minimax-m3.1-flash": { input: 0.15, output: 0.6, cacheRead: 0.015 },
 	"minimax-m3": {
 		input: 0.3,
 		output: 1.2,
@@ -150,29 +144,6 @@ const USD_PRICES: Readonly<Record<string, Price>> = {
 		tiers: [{ inputTokensAbove: 512_000, input: 0.6, output: 2.4, cacheRead: 0.12 }],
 	},
 	"minimax-m2.7": { input: 0.3, output: 1.2, cacheRead: 0.06 },
-	"mimo-v2.6-pro": { input: 0.417, output: 0.834, cacheRead: 0.003 },
-	"mimo-v2.6-flash": { input: 0.139, output: 0.278, cacheRead: 0.003 },
-	"mimo-v2.5-pro": { input: 0.41, output: 0.819, cacheRead: 0.003 },
-	"step-5-preview": { input: 0.973, output: 2.779, cacheRead: 0.049 },
-};
-
-/**
- * The Singapore table of the same USD page: only the ids priced differently from Guangzhou.
- */
-const SINGAPORE_PRICES: Readonly<Record<string, Price>> = {
-	"glm-5.4": { input: 1.4, output: 4.4, cacheRead: 0.26 },
-	"glm-5.3": { input: 1.4, output: 4.4, cacheRead: 0.26 },
-	"deepseek-v3.2": { input: 0.57, output: 1.71, cacheRead: 0.114 },
-	"kimi-k2.5": { input: 0.6, output: 3, cacheRead: 0.1 },
-	"glm-5.3-flash": { input: 0.15, output: 0.5, cacheRead: 0.03 },
-	"glm-5.3-flashx": { input: 0.37, output: 1.25, cacheRead: 0.075 },
-	"glm-5.2": { input: 1.4, output: 4.4, cacheRead: 0.26 },
-	// The Singapore site has no input-length tier for this model.
-	"glm-5v-turbo": { input: 1.2, output: 4, cacheRead: 0.24 },
-	"kimi-k3.1-pro-highspeed": { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 4 },
-	"kimi-k3.1-pro": { input: 2, output: 10, cacheRead: 0.2, cacheWrite: 2 },
-	"kimi-k3": { input: 3, output: 15, cacheRead: 0.3, cacheWrite: 3 },
-	"minimax-m3.1-flash": { input: 0.15, output: 0.6, cacheRead: 0.015 },
 	"mimo-v2.6-pro": { input: 0.435, output: 0.87, cacheRead: 0.0036 },
 	"mimo-v2.6-flash": { input: 0.14, output: 0.28, cacheRead: 0.0028 },
 	"mimo-v2.5-pro": { input: 0.435, output: 0.87, cacheRead: 0.0036 },
@@ -181,8 +152,7 @@ const SINGAPORE_PRICES: Readonly<Record<string, Price>> = {
 
 /** The price TokenHub publishes for this model on this site, or undefined when it publishes none. */
 export function priceFor(site: TokenHubSite, id: string): Price | undefined {
-	if (site === "intl") return SINGAPORE_PRICES[id] ?? USD_PRICES[id] ?? GUANGZHOU_PRICES[id];
-	return GUANGZHOU_PRICES[id] ?? USD_PRICES[id];
+	return site === "intl" ? SINGAPORE_PRICES[id] : GUANGZHOU_PRICES[id];
 }
 
 function toRates(rates: Omit<Price, "tiers">): ModelCostRates {

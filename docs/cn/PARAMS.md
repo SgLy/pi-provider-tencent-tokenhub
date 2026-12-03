@@ -20,8 +20,8 @@
 ## 项目侧的规则
 
 - **两站参数共享**：除 `cost` 外每个字段都来自同一条 `MODEL_SPECS` 条目，改一处对广州和新加坡同时生效。
-- **价格分工**：`GUANGZHOU_PRICES` 存中国站「模型价格」的人民币价，`USD_PRICES` 存国际站美元价目表的广州列；新加坡站以 `USD_PRICES` 为基准，`SINGAPORE_PRICES` 只覆盖其中与广州列不同的 15 个 id。中文页没有定价的 id 退回 `USD_PRICES`。
-- **人民币折算固定 7.0**：pi 的成本字段只接受美元，而广州站以人民币结算，因此 `GUANGZHOU_PRICES` 的每条费率都是 `CNY_PER_USD = 7` 折算后的结果（`cny()` 在加载时换算），仅用于显示。
+- **价格分工**：`GUANGZHOU_PRICES` 存中国站「模型价格」的人民币价，`SINGAPORE_PRICES` 存国际站「Model pricing」的新加坡列美元价；广州端点只取前者，国际端点只取后者，某站点没有价格行的模型在该站成本为 0。
+- **人民币折算固定 7.0**：pi 的成本字段只接受美元，而广州站以人民币结算，因此 `GUANGZHOU_PRICES` 的费率在写入时经 `cny()` 按 `CNY_PER_USD = 7` 折算，仅用于显示。
 - **`cacheWrite` 取「缓存写入 - 5min」列**：pi 把 1 小时写入按输入价 2 倍计价，TokenHub 的 1h 列正好是这个值，所以 1h 费率不单独存储。
 - **峰谷计价取谷价**：DeepSeek 除 `deepseek-v4-pro` 与 `deepseek-v3.2` 外都有峰谷两档，登记空闲时段费率。
 - **目录只增不减**：页面上出现的每个 id（含别名、待下线 id）都写进 `MODEL_SPECS`；发现阶段只注册 `online` 与 `pre-offline`，`discontinued` / `offline` 跳过但不删条目。

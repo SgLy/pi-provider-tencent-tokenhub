@@ -11,7 +11,7 @@ differ per site. So a parameter fix lands in one place:
 | What | Where |
 |---|---|
 | `contextWindow`, `maxTokens`, input modalities, thinking spec, aliases | `src/catalog.ts` → `MODEL_SPECS` |
-| Mainland CNY card, international USD card, Singapore overrides | `src/pricing.ts` |
+| Mainland CNY card (Guangzhou), Singapore USD card (international) | `src/pricing.ts` |
 | Which discovered ids count as chat models | `src/discovery.ts` → `isChatModelId` |
 
 Every id that appears on any of the pages below belongs in `MODEL_SPECS`, including aliases and
@@ -90,8 +90,8 @@ An `Model (API Parameter)` cell packs every alias without separators —
 Do not take rates from 130055's second table. It is the Singapore USD table converted to CNY, the
 implied rate differs per row (7.14, 7.19, 7.32 and at least one 6.90), and some rows are plain
 copies of Guangzhou values (it lists `kimi-k2.6` at `6.5 / 27 / 1.1` where the international page
-has `0.858 / 3.566 / 0.145`). Use it only for models the international page does not price at all,
-and then divide by the project's round stand-in of 7, not by whatever that table implies.
+has `0.858 / 3.566 / 0.145`). Neither endpoint uses it: the Guangzhou card comes from 130055's
+first table and the Singapore card from the international page's Singapore tab.
 
 ## Adding a model
 
@@ -103,9 +103,10 @@ differ. `最大输入` has no field in pi's model schema and is dropped.
 3. Set `input` to `VISION` only when the capability tags include `图片理解` / `Image Understanding`.
    `图片、视频理解` also means pi can attach images; pi cannot attach video either way, so video is
    never a separate modality.
-4. Add the mainland CNY rate to `GUANGZHOU_PRICES` (wrapped in `cny()`) under **every** alias, the USD rate to `USD_PRICES`, and to `SINGAPORE_PRICES` only when
-   the Singapore tab differs. `cacheWrite` is the `缓存写入 - 5min` column; pi prices a 1h write as
-   2× the input rate and TokenHub's `1h` column is exactly that, so the 1h rate is never stored.
+4. Add the mainland CNY rate to `GUANGZHOU_PRICES` (wrapped in `cny()`) and the Singapore USD rate
+   to `SINGAPORE_PRICES`, each under **every** alias priced on that site. A model with no price row
+   on a site has zero cost there. `cacheWrite` is the `缓存写入 - 5min` column; pi prices a 1h write
+   as 2× the input rate and TokenHub's `1h` column is exactly that, so the 1h rate is never stored.
 5. DeepSeek rows carry `OFF-PEAK` / `PEAK` pairs; register the off-peak rate. `deepseek-v4-pro` and
    `deepseek-v3.2` have a single rate.
 6. Print the result and read it against the page:

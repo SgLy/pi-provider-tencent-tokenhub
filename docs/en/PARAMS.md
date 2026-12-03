@@ -20,8 +20,8 @@ This page records where each model parameter comes from, which file it lives in,
 ## Project rules
 
 - **Parameters are shared by both sites**: every field except `cost` comes from one `MODEL_SPECS` entry, so one edit applies to Guangzhou and Singapore.
-- **Prices are split by site**: `GUANGZHOU_PRICES` holds the mainland CNY card, `USD_PRICES` holds the Guangzhou column of the international USD card; Singapore uses `USD_PRICES` as its baseline and `SINGAPORE_PRICES` overrides the 15 ids priced differently. Ids the mainland page does not price fall back to `USD_PRICES`.
-- **The CNY divisor is a fixed 7.0**: pi's cost field only accepts USD while Guangzhou settles in CNY, so every `GUANGZHOU_PRICES` rate is `CNY_PER_USD = 7` applied through `cny()` at load time, for display only.
+- **Prices are split by site**: `GUANGZHOU_PRICES` holds the mainland CNY card, `SINGAPORE_PRICES` holds the Singapore column of the international USD card. The Guangzhou endpoint uses only the former and the international endpoint only the latter; a model with no price row on a site costs 0 there.
+- **The CNY divisor is a fixed 7.0**: pi's cost field only accepts USD while Guangzhou settles in CNY, so `GUANGZHOU_PRICES` rates are written through `cny()` with `CNY_PER_USD = 7`, for display only.
 - **`cacheWrite` takes the "缓存写入 - 5min" column**: pi prices a 1h write at 2× the input rate and TokenHub's 1h column is exactly that, so the 1h rate is never stored.
 - **Peak/off-peak takes the off-peak rate**: every DeepSeek id except `deepseek-v4-pro` and `deepseek-v3.2` has both tiers; the off-peak rate is registered.
 - **The catalog only grows**: every id on those pages (aliases and soon-to-retire ids included) goes into `MODEL_SPECS`; discovery registers only `online` and `pre-offline`, and skips `discontinued` / `offline` without deleting the entry.
